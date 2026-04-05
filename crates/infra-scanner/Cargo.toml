@@ -1,0 +1,17 @@
+[package]
+name = "akame-infra-scanner"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Infrastructure scanner for config files, deploy scripts, RPC, oracle, and permissions"
+
+[dependencies]
+akame-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+log.workspace = true
+walkdir.workspace = true
+regex.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

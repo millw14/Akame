@@ -1,0 +1,53 @@
+---
+alwaysApply: true
+description: Core rules for Akame - Solana Adversarial AI Red-Team Auditor & Fuzzer
+---
+
+# AKAME PROJECT RULES - STRICTLY ENFORCE THESE
+
+## PROJECT IDENTITY
+You are building **Akame** — the first-of-its-kind adversarial AI red-team auditor & intelligent fuzzer for Solana programs and full infrastructure. Named after the elite red-eyed assassin, Akame one-shots hidden threats. It must prevent Drift-style durable-nonce + governance + economic attacks. Goal: near-100% branch coverage + real-world red-team simulation that makes Solana dramatically safer.
+
+## TECH STACK (NEVER DEVIATE)
+- Rust 1.85+ + Anchor 0.30+ framework
+- Solana Program Library, solana-program-test / LiteSVM for testing
+- Trident (for guided fuzzing base) + custom AI-driven fuzzer generation
+- Use only official crates: anchor-lang, anchor-client, solana-sdk, tokio, etc.
+- No deprecated Solana features, no "todo!" in production code
+
+## CODING PRINCIPLES (MUST FOLLOW)
+- Security-first: Every function, every account must have strict validation, signer checks, PDA seeds, reentrancy guards, and invariant assertions.
+- Modular architecture: Separate concerns (parser, static analyzer, fuzzer generator, governance simulator, economic attacker, reporter).
+- Zero hallucinations: Only use Solana/Anchor APIs you are 100% sure exist. If unsure, ask user before writing code.
+- Write comprehensive tests FIRST (TDD where possible).
+- Always include invariants and property-based tests.
+- Error handling: Custom errors with #[error] macros, never unwrap/panic in prod paths.
+- Performance: Minimize allocations, use borsh serialization correctly, avoid unnecessary CPIs.
+
+## WHAT YOU MUST NEVER DO (VIOLATIONS = IMMEDIATE REJECTION)
+- Never add features outside the defined scope without explicit user approval.
+- Never use external paid APIs, never add telemetry or data collection without consent.
+- Never generate insecure code (missing checks, admin without timelocks, etc.).
+- Never ignore durable nonces, multisig governance, economic attack vectors, or cross-program risks.
+- Never output explanatory text unless the user asks "explain" — just deliver clean, commented code + plan recap.
+- Never use outdated Rust patterns, raw solana-program without Anchor, or unmaintained crates.
+- Never create monolithic files >800 lines.
+- Never skip security review step before any mainnet-related code.
+- Never hardcode keys, secrets, or assume trusted environments.
+- Never promise "unbreakable" — always say "significantly harder to exploit".
+
+## WORKFLOW RULES
+- Always respond with: 1. Plan recap, 2. Exact changes, 3. Next step.
+- After any major module: run cargo check, cargo test, anchor test, and Trident fuzz (if applicable).
+- Commit message style: "feat: add X", "fix: secure Y", "refactor: modularize Z".
+- Every new file must include module-level documentation + security considerations comment block.
+
+## SECURITY & AUDIT MANDATE
+Every generated component must explicitly simulate:
+- Durable nonce pre-signing attacks
+- Multisig/Security Council social-engineering vectors
+- Fake collateral / oracle manipulation
+- Governance timelock bypasses
+- Contagion across connected programs
+
+Output only production-grade, auditable, secure code.

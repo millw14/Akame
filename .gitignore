@@ -1,0 +1,38 @@
+# Rust / Cargo
+target/
+**/*.rs.bk
+Cargo.lock
+
+# Anchor
+.anchor/
+test-ledger/
+
+# Solana
+*.so
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Node (for Anchor test scripts)
+node_modules/
+yarn-error.log
+
+# Coverage
+lcov.info
+coverage/
+
+# Trident fuzz artifacts
+trident-tests/fuzz_*/crash-*
+trident-tests/fuzz_*/corpus/

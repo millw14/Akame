@@ -1,0 +1,45 @@
+[workspace]
+resolver = "2"
+members = [
+    "programs/akame",
+    "cli",
+    "crates/core",
+    "crates/analyzer",
+    "crates/fuzzer-generator",
+    "crates/red-team",
+    "crates/infra-scanner",
+    "crates/reporter",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/akame-red/akame"
+rust-version = "1.85"
+
+[workspace.dependencies]
+anchor-lang = "0.30"
+anchor-client = "0.30"
+solana-sdk = "2.1"
+solana-program-test = "2.1"
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+syn = { version = "2", features = ["full", "parsing", "visit"] }
+quote = "1"
+proc-macro2 = "1"
+thiserror = "2"
+log = "0.4"
+env_logger = "0.11"
+tempfile = "3"
+walkdir = "2"
+regex = "1"
+
+akame-core = { path = "crates/core" }
+akame-analyzer = { path = "crates/analyzer" }
+akame-fuzzer-generator = { path = "crates/fuzzer-generator" }
+akame-red-team = { path = "crates/red-team" }
+akame-infra-scanner = { path = "crates/infra-scanner" }
+akame-reporter = { path = "crates/reporter" }

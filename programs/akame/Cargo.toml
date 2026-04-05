@@ -1,0 +1,20 @@
+[package]
+name = "akame-program"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Akame on-chain program — Solana adversarial AI red-team auditor"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "akame_program"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+default = []
+
+[dependencies]
+anchor-lang.workspace = true

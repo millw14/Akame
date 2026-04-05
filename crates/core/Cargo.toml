@@ -1,0 +1,12 @@
+[package]
+name = "akame-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Core types, traits, and error definitions for the Akame auditor"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+log.workspace = true
